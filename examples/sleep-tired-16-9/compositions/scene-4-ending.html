@@ -1,0 +1,186 @@
+<template>
+  <style>
+    #s4-ending {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #081226 0%, #1a2c50 55%, #3a3050 100%);
+      overflow: hidden;
+    }
+    /* 日出地平线暖光 */
+    .horizon {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 420px;
+      background: linear-gradient(180deg, transparent 0%, rgba(255, 180, 100, 0.16) 55%, rgba(255, 200, 120, 0.3) 100%);
+      opacity: 0;
+    }
+    .sunlight {
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 620px;
+      height: 620px;
+      background: radial-gradient(circle, rgba(255, 205, 120, 0.5) 0%, rgba(255, 190, 100, 0.16) 45%, transparent 70%);
+      border-radius: 50%;
+      opacity: 0;
+    }
+    /* 晨光光束 */
+    .beam {
+      position: absolute;
+      top: -80px;
+      right: 60px;
+      width: 380px;
+      height: 900px;
+      background: linear-gradient(200deg, rgba(255, 214, 140, 0.22) 0%, rgba(255, 214, 140, 0.05) 55%, transparent 78%);
+      clip-path: polygon(55% 0, 100% 0, 62% 100%, 0% 100%);
+      opacity: 0;
+    }
+    /* 漂浮金尘（固定坐标） */
+    .dust {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 224, 160, 0.95) 0%, rgba(255, 224, 160, 0) 70%);
+      opacity: 0;
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 44%, rgba(6, 6, 16, 0.55) 100%);
+    }
+    .room {
+      position: absolute;
+      left: 50%;
+      top: 55%;
+      transform: translate(-50%, -50%);
+      width: 500px;
+      height: 350px;
+      opacity: 0;
+    }
+    .bed {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 370px;
+      height: 104px;
+      background: linear-gradient(180deg, #3a5c8e 0%, #24406e 100%);
+      border: 1px solid rgba(150, 190, 245, 0.45);
+      border-bottom: none;
+      border-radius: 12px 12px 0 0;
+      box-shadow: 0 -8px 46px rgba(255, 190, 110, 0.22), inset 0 1px 0 rgba(255, 230, 190, 0.3);
+    }
+    .pillow {
+      position: absolute;
+      bottom: 88px;
+      left: 50%;
+      transform: translateX(-60px);
+      width: 94px;
+      height: 36px;
+      background: linear-gradient(180deg, #5d82b8 0%, #3a5c8e 100%);
+      border: 1px solid rgba(190, 215, 250, 0.45);
+      border-radius: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.35);
+    }
+    .subtitle {
+      position: absolute;
+      left: 50%;
+      bottom: 190px;
+      transform: translateX(-50%);
+      color: #fff;
+      font-size: 40px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-align: center;
+      line-height: 1.65;
+      padding: 18px 48px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(16, 24, 48, 0.66), rgba(10, 16, 34, 0.66));
+      border: 1px solid rgba(255, 205, 120, 0.3);
+      box-shadow: 0 14px 48px rgba(6, 8, 24, 0.55), inset 0 1px 0 rgba(255, 225, 180, 0.2);
+      opacity: 0;
+    }
+    .subtitle .highlight {
+      background: linear-gradient(180deg, #fff0c8 0%, #f0c05a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 700;
+      filter: drop-shadow(0 0 18px rgba(255, 205, 100, 0.55));
+    }
+    .tagline {
+      position: absolute;
+      left: 50%;
+      bottom: 80px;
+      transform: translateX(-50%);
+      color: rgba(255, 244, 224, 0.92);
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-align: center;
+      text-shadow: 0 0 24px rgba(255, 200, 110, 0.35);
+      opacity: 0;
+    }
+    .tagline .gold {
+      background: linear-gradient(180deg, #fff0c8 0%, #f0c05a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 20px rgba(255, 205, 100, 0.6));
+    }
+  </style>
+
+  <div id="s4-ending" data-composition-id="s4-ending">
+    <div class="horizon"></div>
+    <div class="sunlight" data-layout-allow-overflow></div>
+    <div class="beam" data-layout-allow-overflow></div>
+    <div class="vignette"></div>
+
+    <!-- 金尘：固定坐标 -->
+    <div class="dust" style="left: 380px; top: 320px; width: 8px; height: 8px;"></div>
+    <div class="dust" style="left: 760px; top: 220px; width: 6px; height: 6px;"></div>
+    <div class="dust" style="left: 1120px; top: 380px; width: 9px; height: 9px;"></div>
+    <div class="dust" style="left: 1460px; top: 500px; width: 7px; height: 7px;"></div>
+    <div class="dust" style="left: 560px; top: 620px; width: 8px; height: 8px;"></div>
+    <div class="dust" style="left: 1300px; top: 720px; width: 6px; height: 6px;"></div>
+
+    <div class="room">
+      <div class="bed"></div>
+      <div class="pillow"></div>
+    </div>
+    <div class="subtitle">
+      原来，<span class="highlight">累</span>不是睡不够<br>
+      而是睡错了时间
+    </div>
+    <div class="tagline">
+      规律的作息，才是最好的<span class="gold">闹钟</span>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // 地平线暖光 + 阳光缓缓亮起
+    tl.to(".horizon", { opacity: 1, duration: 1.8, ease: "power2.out" }, 0.1);
+    tl.to(".sunlight", { opacity: 1, duration: 1.5, ease: "power2.out" }, 0.2);
+    tl.to(".beam", { opacity: 1, duration: 1.6, ease: "power2.out" }, 0.4);
+    // 卧室淡入
+    tl.to(".room", { opacity: 1, duration: 1, ease: "power2.out" }, 0.5);
+
+    // 金尘缓缓漂浮
+    gsap.utils.toArray(".dust").forEach(function (el, i) {
+      tl.fromTo(el, { opacity: 0, y: 0 }, { opacity: 0.9, y: -36, duration: 2.2, ease: "sine.out" }, 0.8 + i * 0.18);
+    });
+
+    // 字幕淡入（锚词重新定义）
+    tl.to(".subtitle", { opacity: 1, duration: 0.8, ease: "power2.out" }, 1.5);
+
+    // 金句最后出现
+    tl.to(".tagline", { opacity: 1, duration: 0.8, ease: "power2.out" }, 4);
+
+    window.__timelines["s4-ending"] = tl;
+  </script>
+</template>

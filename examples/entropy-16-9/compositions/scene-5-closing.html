@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        /* 子组合根：必须用 #root 选择器（lint: subcomposition_root_styled_by_class） */
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          color: #f4f6f9;
+          font-family: system-ui, sans-serif;
+          background: linear-gradient(165deg, #080a10 0%, #141021 50%, #1c1410 100%);
+        }
+        /* 终章：鎏金主光晕，如日冕托底 */
+        .amb-crown {
+          position: absolute;
+          left: 50%;
+          top: 42%;
+          width: 1100px;
+          height: 1100px;
+          transform: translate(-50%, -50%);
+          background: radial-gradient(circle, rgba(232, 185, 96, 0.22) 0%, rgba(232, 185, 96, 0.06) 40%, transparent 66%);
+          border-radius: 50%;
+        }
+        .amb-blue {
+          position: absolute;
+          left: -280px;
+          top: -300px;
+          width: 900px;
+          height: 900px;
+          background: radial-gradient(circle, rgba(96, 138, 235, 0.18) 0%, transparent 66%);
+          border-radius: 50%;
+        }
+        .halo-ring {
+          position: absolute;
+          left: 50%;
+          top: 42%;
+          width: 620px;
+          height: 620px;
+          transform: translate(-50%, -50%);
+          border: 1px solid rgba(232, 185, 96, 0.3);
+          border-radius: 50%;
+          box-shadow: 0 0 40px rgba(232, 185, 96, 0.15), inset 0 0 40px rgba(232, 185, 96, 0.1);
+        }
+        .halo-ring.r2 {
+          width: 780px;
+          height: 780px;
+          border-color: rgba(232, 185, 96, 0.14);
+          box-shadow: none;
+        }
+        .bg-grid {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(rgba(232, 185, 96, 0.035) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(232, 185, 96, 0.035) 1px, transparent 1px);
+          background-size: 96px 96px;
+        }
+        .vignette {
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(ellipse at center, transparent 42%, rgba(2, 3, 8, 0.75) 100%);
+        }
+        .mote {
+          position: absolute;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(240, 205, 130, 0.95) 0%, rgba(240, 205, 130, 0) 70%);
+        }
+        .corner {
+          position: absolute;
+          width: 44px;
+          height: 44px;
+          border: 1px solid rgba(232, 185, 96, 0.55);
+        }
+        .corner.tl { left: 64px; top: 64px; border-right: none; border-bottom: none; }
+        .corner.tr { right: 64px; top: 64px; border-left: none; border-bottom: none; }
+        .corner.bl { left: 64px; bottom: 64px; border-right: none; border-top: none; }
+        .corner.br { right: 64px; bottom: 64px; border-left: none; border-top: none; }
+
+        .wrap {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+        }
+        .kicker-row {
+          display: flex;
+          align-items: center;
+          gap: 22px;
+          margin: 0 0 30px;
+        }
+        .kicker-line {
+          width: 96px;
+          height: 1px;
+          background: linear-gradient(90deg, transparent, rgba(232, 185, 96, 0.8));
+        }
+        .kicker-line.right {
+          background: linear-gradient(90deg, rgba(232, 185, 96, 0.8), transparent);
+        }
+        .kicker {
+          font-size: 22px;
+          letter-spacing: 10px;
+          color: #e8c987;
+          font-weight: 600;
+          text-shadow: 0 0 18px rgba(232, 185, 96, 0.45);
+        }
+        h1 {
+          margin: 0;
+          font-size: 110px;
+          line-height: 1.18;
+          font-weight: 800;
+          letter-spacing: 10px;
+          background: linear-gradient(180deg, #fff6dd 0%, #f0cd82 45%, #c98f2e 100%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+          filter: drop-shadow(0 8px 40px rgba(232, 185, 96, 0.55));
+        }
+        .divider-wrap {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          margin: 36px auto 0;
+        }
+        .divider {
+          width: 120px;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #e8b960 55%, transparent);
+          box-shadow: 0 0 14px rgba(232, 185, 96, 0.65);
+        }
+        .divider-gem {
+          width: 10px;
+          height: 10px;
+          transform: rotate(45deg);
+          background: linear-gradient(135deg, #ffe9b0, #d9a441);
+          box-shadow: 0 0 16px rgba(240, 205, 130, 0.9);
+        }
+        p.lead {
+          margin: 28px 0 0;
+          font-size: 32px;
+          line-height: 1.5;
+          letter-spacing: 5px;
+          color: rgba(228, 224, 214, 0.85);
+        }
+      </style>
+
+      <div id="root" data-composition-id="s5-closing" data-width="1920" data-height="1080">
+        <div class="amb-blue" data-layout-allow-overflow></div>
+        <div class="amb-crown" id="s5-crown" data-layout-allow-overflow></div>
+        <div class="halo-ring" id="s5-ring1"></div>
+        <div class="halo-ring r2" id="s5-ring2"></div>
+        <div class="bg-grid"></div>
+        <div class="vignette"></div>
+
+        <div class="mote" id="s5-m1" style="left: 300px; top: 300px; width: 10px; height: 10px;"></div>
+        <div class="mote" id="s5-m2" style="left: 1500px; top: 260px; width: 8px; height: 8px;"></div>
+        <div class="mote" id="s5-m3" style="left: 480px; top: 800px; width: 12px; height: 12px;"></div>
+        <div class="mote" id="s5-m4" style="left: 1380px; top: 790px; width: 10px; height: 10px;"></div>
+        <div class="mote" id="s5-m5" style="left: 940px; top: 170px; width: 7px; height: 7px;"></div>
+
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+
+        <div class="wrap">
+          <div class="kicker-row" id="s5-kicker">
+            <span class="kicker-line"></span>
+            <span class="kicker">结语</span>
+            <span class="kicker-line right"></span>
+          </div>
+          <h1 id="s5-title">对抗熵增</h1>
+          <div class="divider-wrap" id="s5-divider">
+            <span class="divider"></span>
+            <span class="divider-gem"></span>
+            <span class="divider"></span>
+          </div>
+          <p class="lead" id="s5-lead">是每个人一生的长期修行</p>
+        </div>
+      </div>
+
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        // 日冕光晕与双环浮现
+        tl.fromTo("#s5-crown", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1.8, ease: "power2.out" }, 0);
+        tl.fromTo("#s5-ring1", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 1.4, ease: "power2.out" }, 0.2);
+        tl.fromTo("#s5-ring2", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 1.6, ease: "power2.out" }, 0.35);
+        tl.fromTo("#s5-kicker", { y: 26, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 0.5);
+        tl.fromTo("#s5-title", { y: 38, opacity: 0, scale: 1.05, filter: "blur(10px)" }, { y: 0, opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.9, ease: "power3.out" }, 1.0);
+        tl.fromTo("#s5-divider", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.6, ease: "power2.out" }, 1.5);
+        tl.fromTo("#s5-lead", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 1.8);
+        // 微粒上浮
+        const motes = ["#s5-m1", "#s5-m2", "#s5-m3", "#s5-m4", "#s5-m5"];
+        const rises = [[0, -40], [0, -32], [0, -48], [0, -38], [0, -30]];
+        motes.forEach(function (sel, i) {
+          tl.fromTo(sel, { opacity: 0, x: 0, y: 0 }, { opacity: 0.9, x: rises[i][0], y: rises[i][1], duration: 2.4, ease: "sine.out" }, 0.8 + i * 0.14);
+        });
+        // 光晕持续呼吸（全程 8 秒，有限 repeat）
+        tl.to("#s5-crown", { scale: 1.05, duration: 2.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.5);
+        window.__timelines["s5-closing"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

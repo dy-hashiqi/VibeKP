@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          color: #f4f6f9;
+          font-family: system-ui, sans-serif;
+          background: linear-gradient(150deg, #070a12 0%, #0c1224 60%, #090d18 100%);
+        }
+        .amb-blue {
+          position: absolute;
+          right: -240px;
+          top: -260px;
+          width: 900px;
+          height: 900px;
+          background: radial-gradient(circle, rgba(72, 126, 224, 0.26) 0%, transparent 66%);
+          border-radius: 50%;
+        }
+        .amb-gold {
+          position: absolute;
+          left: -260px;
+          bottom: -300px;
+          width: 960px;
+          height: 960px;
+          background: radial-gradient(circle, rgba(232, 185, 96, 0.16) 0%, transparent 66%);
+          border-radius: 50%;
+        }
+        .bg-grid {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(rgba(140, 170, 255, 0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(140, 170, 255, 0.04) 1px, transparent 1px);
+          background-size: 96px 96px;
+        }
+        .vignette {
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(ellipse at center, transparent 44%, rgba(2, 4, 10, 0.7) 100%);
+        }
+        .wrap {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0 110px;
+          box-sizing: border-box;
+        }
+        .left {
+          flex: 0 0 46%;
+        }
+        .right {
+          flex: 0 0 42%;
+          position: relative;
+          height: 62%;
+        }
+        /* 玻璃胶囊徽章 */
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+          padding: 10px 26px;
+          border: 1px solid rgba(232, 185, 96, 0.55);
+          border-radius: 999px;
+          background: linear-gradient(90deg, rgba(232, 185, 96, 0.14), rgba(232, 185, 96, 0.04));
+          box-shadow: 0 0 24px rgba(232, 185, 96, 0.18), inset 0 1px 0 rgba(255, 240, 200, 0.25);
+          color: #e8c987;
+          font-size: 20px;
+          letter-spacing: 4px;
+          margin-bottom: 30px;
+        }
+        .badge-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: #f0cd82;
+          box-shadow: 0 0 10px rgba(240, 205, 130, 0.9);
+        }
+        h1 {
+          margin: 0;
+          font-size: 68px;
+          line-height: 1.2;
+          font-weight: 800;
+          letter-spacing: 3px;
+          background: linear-gradient(180deg, #ffffff 0%, #dbe5fb 50%, #a8bde9 100%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+          filter: drop-shadow(0 4px 22px rgba(96, 138, 235, 0.35));
+        }
+        .line2 {
+          margin-top: 12px;
+          background: linear-gradient(90deg, #ffe9b0 0%, #e8b960 55%, #c98f2e 100%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+          filter: drop-shadow(0 4px 26px rgba(232, 185, 96, 0.5));
+        }
+        p.lead {
+          margin: 28px 0 0;
+          font-size: 30px;
+          line-height: 1.5;
+          letter-spacing: 2px;
+          color: rgba(206, 216, 235, 0.78);
+          border-left: 3px solid rgba(232, 185, 96, 0.6);
+          padding-left: 20px;
+        }
+        /* 九宫格：玻璃拟态方块 */
+        .grid-halo {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 560px;
+          height: 560px;
+          transform: translate(-50%, -50%);
+          background: radial-gradient(circle, rgba(96, 138, 235, 0.16) 0%, transparent 66%);
+          border-radius: 50%;
+        }
+        .grid {
+          position: absolute;
+          inset: 0;
+          display: grid;
+          grid-template-columns: repeat(3, 96px);
+          grid-template-rows: repeat(3, 96px);
+          gap: 26px;
+          place-content: center;
+        }
+        .cell {
+          width: 96px;
+          height: 96px;
+          border-radius: 16px;
+          background: linear-gradient(145deg, rgba(122, 158, 240, 0.9) 0%, rgba(54, 88, 178, 0.9) 100%);
+          border: 1px solid rgba(180, 205, 255, 0.45);
+          box-shadow:
+            0 10px 30px rgba(20, 40, 110, 0.55),
+            inset 0 1px 0 rgba(255, 255, 255, 0.35),
+            0 0 22px rgba(96, 138, 235, 0.3);
+        }
+        .cell.drift {
+          background: linear-gradient(145deg, #ffe9b0 0%, #d9a441 100%);
+          border: 1px solid rgba(255, 236, 190, 0.7);
+          box-shadow:
+            0 12px 34px rgba(150, 100, 20, 0.5),
+            inset 0 1px 0 rgba(255, 255, 255, 0.5),
+            0 0 30px rgba(240, 205, 130, 0.55);
+        }
+      </style>
+
+      <div id="root" data-composition-id="s2-idea1" data-width="1920" data-height="1080">
+        <div class="amb-blue" data-layout-allow-overflow></div>
+        <div class="amb-gold" data-layout-allow-overflow></div>
+        <div class="bg-grid"></div>
+        <div class="vignette"></div>
+        <div class="wrap">
+          <div class="left">
+            <div class="badge" id="s2-badge"><span class="badge-dot"></span>观点 01</div>
+            <h1 id="s2-l1">封闭系统</h1>
+            <h1 class="line2" id="s2-l2">会越来越混乱</h1>
+            <p class="lead" id="s2-lead">熵只在孤立系统中持续增长</p>
+          </div>
+          <div class="right">
+            <div class="grid-halo"></div>
+            <div class="grid" id="s2-grid">
+              <div class="cell"></div>
+              <div class="cell drift" id="s2-drift-a"></div>
+              <div class="cell"></div>
+              <div class="cell"></div>
+              <div class="cell drift" id="s2-drift-b"></div>
+              <div class="cell"></div>
+              <div class="cell"></div>
+              <div class="cell"></div>
+              <div class="cell"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#s2-badge", { y: 24, opacity: 0, filter: "blur(6px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, 0.5);
+        tl.fromTo("#s2-l1", { y: 34, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 0.8);
+        tl.fromTo("#s2-l2", { y: 34, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 1.1);
+        tl.fromTo("#s2-lead", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 1.4);
+        tl.fromTo("#s2-grid", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, 1.4);
+        // 金色方块漂移脱离队列：秩序的崩塌
+        tl.fromTo("#s2-drift-a", { x: 0, y: 0, rotation: 0 }, { x: 140, y: 30, rotation: 14, duration: 1.2, ease: "power2.inOut" }, 1.9);
+        tl.fromTo("#s2-drift-b", { x: 0, y: 0, rotation: 0 }, { x: -134, y: 44, rotation: -11, duration: 1.4, ease: "power2.inOut" }, 2.3);
+        tl.to("#s2 .wrap", { opacity: 0, duration: 0.6, ease: "power2.in" }, 7.2);
+        window.__timelines["s2-idea1"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

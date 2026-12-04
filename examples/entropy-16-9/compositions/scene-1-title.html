@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        /* 子组合根：必须用 #root 选择器（lint: subcomposition_root_styled_by_class） */
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          color: #f4f6f9;
+          font-family: system-ui, sans-serif;
+          background: linear-gradient(160deg, #070a12 0%, #0b1120 55%, #0a0e1a 100%);
+        }
+        /* 环境光晕：左上衣蓝 + 右下鎏金，营造纵深 */
+        .amb-blue {
+          position: absolute;
+          left: -260px;
+          top: -300px;
+          width: 980px;
+          height: 980px;
+          background: radial-gradient(circle, rgba(66, 116, 214, 0.28) 0%, rgba(66, 116, 214, 0.08) 42%, transparent 68%);
+          border-radius: 50%;
+        }
+        .amb-gold {
+          position: absolute;
+          right: -280px;
+          bottom: -320px;
+          width: 1040px;
+          height: 1040px;
+          background: radial-gradient(circle, rgba(232, 185, 96, 0.20) 0%, rgba(232, 185, 96, 0.06) 42%, transparent 68%);
+          border-radius: 50%;
+        }
+        /* 中央主光斑：托住标题 */
+        .amb-core {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 1280px;
+          height: 640px;
+          transform: translate(-50%, -50%);
+          background: radial-gradient(ellipse, rgba(120, 156, 255, 0.14) 0%, transparent 66%);
+        }
+        /* 细网格 + 暗角 */
+        .bg-grid {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(rgba(140, 170, 255, 0.045) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(140, 170, 255, 0.045) 1px, transparent 1px);
+          background-size: 96px 96px;
+        }
+        .vignette {
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(ellipse at center, transparent 46%, rgba(2, 4, 10, 0.72) 100%);
+        }
+        /* 悬浮微粒（确定性固定坐标） */
+        .mote {
+          position: absolute;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(200, 218, 255, 0.9) 0%, rgba(200, 218, 255, 0) 70%);
+        }
+        .mote.gold {
+          background: radial-gradient(circle, rgba(240, 205, 130, 0.95) 0%, rgba(240, 205, 130, 0) 70%);
+        }
+        /* 四角取景框：高级感细线角标 */
+        .corner {
+          position: absolute;
+          width: 44px;
+          height: 44px;
+          border: 1px solid rgba(232, 185, 96, 0.55);
+        }
+        .corner.tl { left: 64px; top: 64px; border-right: none; border-bottom: none; }
+        .corner.tr { right: 64px; top: 64px; border-left: none; border-bottom: none; }
+        .corner.bl { left: 64px; bottom: 64px; border-right: none; border-top: none; }
+        .corner.br { right: 64px; bottom: 64px; border-left: none; border-top: none; }
+
+        .wrap {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+        }
+        .kicker-row {
+          display: flex;
+          align-items: center;
+          gap: 22px;
+          margin: 0 0 30px;
+        }
+        .kicker-line {
+          width: 96px;
+          height: 1px;
+          background: linear-gradient(90deg, transparent, rgba(232, 185, 96, 0.8));
+        }
+        .kicker-line.right {
+          background: linear-gradient(90deg, rgba(232, 185, 96, 0.8), transparent);
+        }
+        .kicker {
+          font-size: 22px;
+          letter-spacing: 10px;
+          color: #e8c987;
+          font-weight: 600;
+          text-shadow: 0 0 18px rgba(232, 185, 96, 0.45);
+        }
+        h1 {
+          margin: 0;
+          font-size: 96px;
+          line-height: 1.18;
+          font-weight: 800;
+          letter-spacing: 6px;
+          background: linear-gradient(180deg, #ffffff 0%, #dfe8ff 42%, #9fb6e8 100%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+          filter: drop-shadow(0 6px 30px rgba(96, 138, 235, 0.45));
+        }
+        .divider-wrap {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          margin: 34px auto 0;
+        }
+        .divider {
+          width: 120px;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, #e8b960 55%, transparent);
+          box-shadow: 0 0 14px rgba(232, 185, 96, 0.65);
+        }
+        .divider-gem {
+          width: 10px;
+          height: 10px;
+          transform: rotate(45deg);
+          background: linear-gradient(135deg, #ffe9b0, #d9a441);
+          box-shadow: 0 0 16px rgba(240, 205, 130, 0.9);
+        }
+        p.lead {
+          margin: 28px 0 0;
+          font-size: 32px;
+          line-height: 1.5;
+          letter-spacing: 4px;
+          color: rgba(214, 224, 240, 0.82);
+        }
+      </style>
+
+      <div id="root" data-composition-id="s1-title" data-width="1920" data-height="1080">
+        <div class="amb-blue" data-layout-allow-overflow></div>
+        <div class="amb-gold" data-layout-allow-overflow></div>
+        <div class="amb-core" id="s1-core"></div>
+        <div class="bg-grid"></div>
+        <div class="vignette"></div>
+
+        <!-- 悬浮微粒：固定坐标，确定性 -->
+        <div class="mote" id="s1-m1" style="left: 260px; top: 240px; width: 10px; height: 10px;"></div>
+        <div class="mote gold" id="s1-m2" style="left: 1560px; top: 200px; width: 8px; height: 8px;"></div>
+        <div class="mote" id="s1-m3" style="left: 420px; top: 780px; width: 12px; height: 12px;"></div>
+        <div class="mote gold" id="s1-m4" style="left: 1420px; top: 820px; width: 10px; height: 10px;"></div>
+        <div class="mote" id="s1-m5" style="left: 900px; top: 160px; width: 7px; height: 7px;"></div>
+        <div class="mote" id="s1-m6" style="left: 180px; top: 520px; width: 8px; height: 8px;"></div>
+        <div class="mote gold" id="s1-m7" style="left: 1700px; top: 540px; width: 9px; height: 9px;"></div>
+
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+
+        <div class="wrap">
+          <div class="kicker-row" id="s1-kicker">
+            <span class="kicker-line"></span>
+            <span class="kicker">VIBE 视频大赏</span>
+            <span class="kicker-line right"></span>
+          </div>
+          <h1 id="s1-title">熵增是什么？</h1>
+          <div class="divider-wrap" id="s1-divider">
+            <span class="divider"></span>
+            <span class="divider-gem"></span>
+            <span class="divider"></span>
+          </div>
+          <p class="lead" id="s1-lead">一切事物，终将走向混乱？</p>
+        </div>
+      </div>
+
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        // 中央光斑缓慢呼吸亮起
+        tl.fromTo("#s1-core", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 1.6, ease: "power2.out" }, 0);
+        tl.fromTo("#s1-kicker", { y: 30, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 0.4);
+        tl.fromTo("#s1-title", { y: 40, opacity: 0, scale: 1.06, filter: "blur(10px)" }, { y: 0, opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.9, ease: "power3.out" }, 0.7);
+        tl.fromTo("#s1-divider", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.6, ease: "power2.out" }, 1.1);
+        tl.fromTo("#s1-lead", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 1.3);
+        // 微粒缓缓上浮（确定性路径）
+        const motes = ["#s1-m1", "#s1-m2", "#s1-m3", "#s1-m4", "#s1-m5", "#s1-m6", "#s1-m7"];
+        const rises = [[0, -46], [0, -34], [0, -52], [0, -40], [0, -30], [0, -44], [0, -36]];
+        motes.forEach(function (sel, i) {
+          tl.fromTo(sel, { opacity: 0, x: 0, y: 0 }, { opacity: 0.9, x: rises[i][0], y: rises[i][1], duration: 2.2, ease: "sine.out" }, 0.6 + i * 0.12);
+        });
+        // 收暗退场
+        tl.to("#s1-kicker", { opacity: 0, duration: 0.5, ease: "power2.in" }, 3.3);
+        tl.to("#s1-title", { opacity: 0, duration: 0.5, ease: "power2.in" }, 3.3);
+        tl.to("#s1-divider", { opacity: 0, duration: 0.5, ease: "power2.in" }, 3.3);
+        tl.to("#s1-lead", { opacity: 0, duration: 0.5, ease: "power2.in" }, 3.3);
+        window.__timelines["s1-title"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

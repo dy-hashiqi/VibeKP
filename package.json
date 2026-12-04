@@ -1,0 +1,18 @@
+{
+  "name": "hyperframes-vibe-169",
+  "version": "2.0.0",
+  "description": "> **版权与来源声明**：本项目为作者原创技能，保留一切权利；与 HeyGen 及其官方产品无任何隶属、背书或合作关系。\r > 技能所驱动的上游框架 **HyperFrames** 由 **HeyGen** 开源（Apache-2.0），仓库地址：https://github.com/heygen-com/hyperframes\r > 本仓库仅包含重新编写的提示词/技能文档与示例代码，未复制上游任何源码或官方技能原文。",
+  "main": "index.js",
+  "directories": {
+    "example": "examples"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "playwright-core": "^1.65.1"
+  }
+}

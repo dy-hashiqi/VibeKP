@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          color: #f4f6f9;
+          font-family: system-ui, sans-serif;
+          background: linear-gradient(155deg, #070a12 0%, #0d1226 55%, #0a0d1a 100%);
+        }
+        .amb-violet {
+          position: absolute;
+          left: -240px;
+          top: -280px;
+          width: 940px;
+          height: 940px;
+          background: radial-gradient(circle, rgba(138, 108, 235, 0.22) 0%, transparent 66%);
+          border-radius: 50%;
+        }
+        .amb-gold {
+          position: absolute;
+          right: -260px;
+          bottom: -300px;
+          width: 980px;
+          height: 980px;
+          background: radial-gradient(circle, rgba(232, 185, 96, 0.16) 0%, transparent 66%);
+          border-radius: 50%;
+        }
+        .bg-grid {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(rgba(150, 150, 255, 0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(150, 150, 255, 0.04) 1px, transparent 1px);
+          background-size: 96px 96px;
+        }
+        .vignette {
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(ellipse at center, transparent 44%, rgba(2, 4, 10, 0.7) 100%);
+        }
+        .wrap {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0 110px;
+          box-sizing: border-box;
+        }
+        .left {
+          flex: 0 0 46%;
+        }
+        .right {
+          flex: 0 0 42%;
+          position: relative;
+          height: 62%;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+          padding: 10px 26px;
+          border: 1px solid rgba(232, 185, 96, 0.55);
+          border-radius: 999px;
+          background: linear-gradient(90deg, rgba(232, 185, 96, 0.14), rgba(232, 185, 96, 0.04));
+          box-shadow: 0 0 24px rgba(232, 185, 96, 0.18), inset 0 1px 0 rgba(255, 240, 200, 0.25);
+          color: #e8c987;
+          font-size: 20px;
+          letter-spacing: 4px;
+          margin-bottom: 30px;
+        }
+        .badge-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: #f0cd82;
+          box-shadow: 0 0 10px rgba(240, 205, 130, 0.9);
+        }
+        h1 {
+          margin: 0;
+          font-size: 68px;
+          line-height: 1.2;
+          font-weight: 800;
+          letter-spacing: 3px;
+          background: linear-gradient(180deg, #ffffff 0%, #e3ddfb 50%, #b3a8e8 100%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+          filter: drop-shadow(0 4px 22px rgba(138, 108, 235, 0.35));
+        }
+        .line2 {
+          margin-top: 12px;
+          background: linear-gradient(90deg, #ffe9b0 0%, #e8b960 55%, #c98f2e 100%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+          filter: drop-shadow(0 4px 26px rgba(232, 185, 96, 0.5));
+        }
+        p.lead {
+          margin: 28px 0 0;
+          font-size: 30px;
+          line-height: 1.5;
+          letter-spacing: 2px;
+          color: rgba(206, 216, 235, 0.78);
+          border-left: 3px solid rgba(232, 185, 96, 0.6);
+          padding-left: 20px;
+        }
+        /* 散点星云：轨道环 + 发光粒子 */
+        .orbit {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 420px;
+          height: 420px;
+          transform: translate(-50%, -50%);
+          border: 1px solid rgba(160, 150, 255, 0.22);
+          border-radius: 50%;
+        }
+        .orbit.o2 {
+          width: 560px;
+          height: 560px;
+          border-color: rgba(160, 150, 255, 0.12);
+        }
+        .nucleus {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 200px;
+          height: 200px;
+          transform: translate(-50%, -50%);
+          background: radial-gradient(circle, rgba(170, 150, 255, 0.35) 0%, transparent 66%);
+          border-radius: 50%;
+        }
+        .dots {
+          position: absolute;
+          inset: 0;
+        }
+        .dot {
+          position: absolute;
+          width: 18px;
+          height: 18px;
+          border-radius: 50%;
+          background: radial-gradient(circle at 35% 35%, #d9ccff 0%, #8a6ceb 70%);
+          box-shadow: 0 0 18px rgba(150, 128, 240, 0.9), 0 0 44px rgba(150, 128, 240, 0.4);
+          left: 50%;
+          top: 50%;
+          margin: -9px 0 0 -9px;
+        }
+        .dot.alt {
+          background: radial-gradient(circle at 35% 35%, #fff0c8 0%, #d9a441 70%);
+          box-shadow: 0 0 18px rgba(240, 205, 130, 0.9), 0 0 44px rgba(240, 205, 130, 0.4);
+        }
+      </style>
+
+      <div id="root" data-composition-id="s3-idea2" data-width="1920" data-height="1080">
+        <div class="amb-violet" data-layout-allow-overflow></div>
+        <div class="amb-gold" data-layout-allow-overflow></div>
+        <div class="bg-grid"></div>
+        <div class="vignette"></div>
+        <div class="wrap">
+          <div class="left">
+            <div class="badge" id="s3-badge"><span class="badge-dot"></span>观点 02</div>
+            <h1 id="s3-l1">混乱不是无序</h1>
+            <h1 class="line2" id="s3-l2">而是可能性增加</h1>
+            <p class="lead" id="s3-lead">系统越乱，可选择的路径越多</p>
+          </div>
+          <div class="right">
+            <div class="orbit"></div>
+            <div class="orbit o2"></div>
+            <div class="nucleus"></div>
+            <div class="dots" id="s3-dots">
+              <div class="dot"></div>
+              <div class="dot alt"></div>
+              <div class="dot"></div>
+              <div class="dot alt"></div>
+              <div class="dot"></div>
+              <div class="dot alt"></div>
+              <div class="dot"></div>
+              <div class="dot alt"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#s3-badge", { y: 24, opacity: 0, filter: "blur(6px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, 0.5);
+        tl.fromTo("#s3-l1", { y: 34, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 0.8);
+        tl.fromTo("#s3-l2", { y: 34, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 1.1);
+        tl.fromTo("#s3-lead", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 1.4);
+        tl.fromTo("#s3-dots", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.6);
+        // 散点扩散：确定性目标偏移，不用 Math.random
+        const spread = [
+          [-150, -90], [-40, -150], [150, -70], [110, 130],
+          [-170, 80], [-60, 160], [170, 40], [-20, -160]
+        ];
+        gsap.utils.toArray("#s3-dots .dot").forEach(function (dot, i) {
+          tl.fromTo(dot, { x: 0, y: 0, scale: 0.6 }, { x: spread[i][0], y: spread[i][1], scale: 1, duration: 1.6, ease: "power2.out" }, 1.9 + i * 0.06);
+        });
+        tl.to("#s3 .wrap", { opacity: 0, duration: 0.6, ease: "power2.in" }, 9.2);
+        window.__timelines["s3-idea2"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

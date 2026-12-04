@@ -1,0 +1,184 @@
+<template>
+  <style>
+    #s2-climax {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 46%, #071426 0%, #020408 62%, #000000 100%);
+      overflow: hidden;
+    }
+    /* 爆发光束：四道斜向光刃 */
+    .beam {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 34px;
+      height: 1200px;
+      margin: -600px 0 0 -17px;
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 200, 255, 0.5) 50%, transparent 100%);
+      opacity: 0;
+    }
+    .beam.b2 { transform: rotate(45deg); }
+    .beam.b3 { transform: rotate(90deg); }
+    .beam.b4 { transform: rotate(135deg); }
+    .glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 900px;
+      height: 900px;
+      background: radial-gradient(circle, rgba(0, 200, 255, 0.5) 0%, rgba(0, 140, 220, 0.18) 40%, transparent 68%);
+      border-radius: 50%;
+      opacity: 0;
+    }
+    /* 碎裂粒子环（固定坐标，从中心向外） */
+    .shard {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      margin: -4px 0 0 -4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #aee9ff 0%, rgba(0, 200, 255, 0) 75%);
+      opacity: 0;
+    }
+    .shard.gold {
+      background: radial-gradient(circle, #ffe9b0 0%, rgba(240, 205, 130, 0) 75%);
+    }
+    .anchor-word {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 200px;
+      font-weight: 800;
+      letter-spacing: 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #bfeaff 45%, #27b9f2 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 46px rgba(0, 200, 255, 0.85)) drop-shadow(0 0 120px rgba(0, 160, 255, 0.45));
+      opacity: 0;
+    }
+    .term {
+      position: absolute;
+      top: calc(50% + 160px);
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 32px;
+      font-weight: 400;
+      color: rgba(220, 240, 255, 0.85);
+      letter-spacing: 8px;
+      text-shadow: 0 0 18px rgba(0, 200, 255, 0.4);
+      opacity: 0;
+    }
+    .term-line {
+      position: absolute;
+      top: calc(50% + 128px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 220px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0, 200, 255, 0.8), transparent);
+      box-shadow: 0 0 12px rgba(0, 200, 255, 0.6);
+      opacity: 0;
+    }
+    .ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 220px;
+      height: 220px;
+      border: 3px solid rgba(0, 200, 255, 0.65);
+      border-radius: 50%;
+      box-shadow: 0 0 30px rgba(0, 200, 255, 0.5), inset 0 0 30px rgba(0, 200, 255, 0.25);
+      opacity: 0;
+    }
+    .ring.r2 {
+      width: 320px;
+      height: 320px;
+      border-width: 1px;
+      border-color: rgba(140, 220, 255, 0.4);
+      box-shadow: none;
+    }
+    /* 扫描线质感 */
+    .scanlines {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(120, 220, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 6px;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="s2-climax" data-composition-id="s2-climax">
+    <div class="glow"></div>
+    <div class="beam b1" data-layout-allow-overflow></div>
+    <div class="beam b2" data-layout-allow-overflow></div>
+    <div class="beam b3" data-layout-allow-overflow></div>
+    <div class="beam b4" data-layout-allow-overflow></div>
+    <div class="ring"></div>
+    <div class="ring r2"></div>
+    <div class="scanlines"></div>
+
+    <!-- 爆发碎粒：固定方向 -->
+    <div class="shard" data-dx="-260" data-dy="-150"></div>
+    <div class="shard gold" data-dx="-120" data-dy="-240"></div>
+    <div class="shard" data-dx="60" data-dy="-270"></div>
+    <div class="shard" data-dx="240" data-dy="-180"></div>
+    <div class="shard gold" data-dx="300" data-dy="-40"></div>
+    <div class="shard" data-dx="270" data-dy="140"></div>
+    <div class="shard" data-dx="120" data-dy="250"></div>
+    <div class="shard gold" data-dx="-80" data-dy="260"></div>
+    <div class="shard" data-dx="-250" data-dy="170"></div>
+    <div class="shard gold" data-dx="-300" data-dy="20"></div>
+
+    <div class="anchor-word">累</div>
+    <div class="term-line"></div>
+    <div class="term">睡眠惯性 · Sleep Inertia</div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // 16.9s 完全静默后，17.0s 重拍砸下
+    // 光晕炸开
+    tl.to(".glow", { opacity: 1, duration: 0.1, ease: "power2.out" }, 0.6);
+    // 光刃闪现
+    tl.to(".beam", { opacity: 0.9, duration: 0.12, ease: "power2.out" }, 0.6);
+    tl.to(".beam", { opacity: 0.15, duration: 0.8, ease: "power2.out" }, 0.75);
+    // 锚词从中心弹出
+    tl.fromTo(".anchor-word",
+      { opacity: 0, scale: 0.3, filter: "blur(14px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.24, ease: "back.out(2)" }, 0.6);
+    // 双光环向外扩散
+    tl.fromTo(".ring",
+      { opacity: 1, scale: 0.5 },
+      { opacity: 0, scale: 4, duration: 1, ease: "power2.out" }, 0.6);
+    tl.fromTo(".ring.r2",
+      { opacity: 0.8, scale: 0.5 },
+      { opacity: 0, scale: 3.4, duration: 1.2, ease: "power2.out" }, 0.68);
+    // 扫描线浮现
+    tl.to(".scanlines", { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.7);
+    // 碎粒爆发（确定性坐标，读 data 属性）
+    gsap.utils.toArray(".shard").forEach(function (el, i) {
+      const dx = Number(el.getAttribute("data-dx"));
+      const dy = Number(el.getAttribute("data-dy"));
+      tl.fromTo(el, { opacity: 1, x: 0, y: 0, scale: 1 },
+        { opacity: 0, x: dx, y: dy, scale: 0.4, duration: 1.1, ease: "power3.out" }, 0.6 + i * 0.02);
+    });
+
+    // 17.6s 术语浮出
+    tl.to(".term-line", { opacity: 1, duration: 0.4, ease: "power2.out" }, 1.1);
+    tl.to(".term", { opacity: 1, duration: 0.5, ease: "power2.out" }, 1.2);
+
+    // 呼吸感：锚词轻微脉动
+    tl.to(".anchor-word", { scale: 1.03, duration: 0.8, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2);
+
+    window.__timelines["s2-climax"] = tl;
+  </script>
+</template>
